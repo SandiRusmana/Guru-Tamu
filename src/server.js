@@ -7,10 +7,11 @@ import { initSchedulers } from './services/scheduler.service.js';
 
 const PORT = process.env.PORT || 5000;
 
-connectDB();
+connectDB().then(() => {
+  console.log("DB is ready, starting schedulers...");
+  initSchedulers();
+});
 
-// Initialize cron schedulers
-initSchedulers();
 
 app.listen(PORT, () => {
   console.log(`Server running on port ${PORT}`);

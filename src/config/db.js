@@ -3,23 +3,20 @@ import mongoose from 'mongoose';
 const connectDB = async () => {
   try {
     const mongoUri = process.env.MONGO_URI;
-    
+
     if (!mongoUri) {
-      throw new Error('MONGO_URI or MONGODB_URI environment variable is not set');
+      throw new Error('MONGO_URI environment variable is not set');
     }
 
-    // Database name defined here
-    const dbName = 'ku-money';
-
-    await mongoose.connect(mongoUri, {
-      useNewUrlParser: true,
-      useUnifiedTopology: true,
-      dbName: dbName, // Explicitly set database name
+    const conn = await mongoose.connect(mongoUri, {
+      dbName: 'ku-money',
+      serverSelectionTimeoutMS: 10000, // waktu tunggu server MongoDB
+      socketTimeoutMS: 45000,
     });
-    
-    console.log('MongoDB connected');
+
+    console.log(`MongoDB connected: ${conn.connection.host}`);
   } catch (error) {
-    console.error(`Error: ${error.message}`);
+    console.error(`MongoDB connection error: ${error.message}`);
     process.exit(1);
   }
 };

@@ -1,3 +1,4 @@
+import { string } from 'joi';
 import mongoose from 'mongoose';
 
 const accountSchema = new mongoose.Schema(
@@ -8,29 +9,25 @@ const accountSchema = new mongoose.Schema(
         ref: 'User',
         required: true,
       },
-      email: {
+      subject: {
         type: String,
         required: true,
       },
     },
-    title: {
+    message: {
       type: String,
       required: true,
       trim: true,
     },
-    icon: {
+    file: {
       type: String,
       required: true,
       trim: true,
     },
-    description: {
-      type: String,
-      default: '',
+    status: {
+      type: string,
+      enum: ['submited'],
       trim: true,
-    },
-    balance: {
-      type: Number,
-      default: 0,
     },
   },
   { timestamps: true }
